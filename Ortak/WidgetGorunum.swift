@@ -72,8 +72,8 @@ struct WidgetIci: View {
 
     private struct Satir: Identifiable { let id: String; let gun: Date; let olay: Olay?; var fazla = 0 }
 
-    private var satirlar: [Satir] {
-        var yer = 210.0, s: [Satir] = []
+    private func satirlar(_ boy: CGFloat) -> [Satir] {
+        var yer = Double(boy), s: [Satir] = []
         for (g, L) in veri.gunler {
             guard yer >= 22 + 27 else { break }
             s.append(Satir(id: "g\(g.timeIntervalSince1970)", gun: g, olay: nil)); yer -= 22
@@ -91,8 +91,11 @@ struct WidgetIci: View {
     }
 
     private var liste: some View {
+        GeometryReader { g in satirListesi(satirlar(g.size.height)) }
+    }
+    private func satirListesi(_ L: [Satir]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(satirlar) { s in
+            ForEach(L) { s in
                 Link(destination: gunBaglantisi(s.gun)) {
                     if let o = s.olay {
                         HStack(spacing: 8) {

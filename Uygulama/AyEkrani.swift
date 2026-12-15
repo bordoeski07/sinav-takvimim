@@ -12,11 +12,14 @@ struct AyEkrani: View {
     @Environment(\.openURL) private var ac
     @AppStorage("ayNokta") private var nokta = false
     @State private var gorunen: Int? = ayNo(.now)
+    @State private var acildi = false
     @State private var taslak: Taslak?
     @State private var pencere: Pencere?
 
     enum Pencere: String, Identifiable { case liste, ayar; var id: String { rawValue } }
 
+    /// Hafta satırının boyu. Sabit kalır ki üstteki şerit değişince sayfa zıplamasın.
+    private static let boy = max(80, min(106, (UIScreen.main.bounds.height - 330) / 5.4))
     private let aylar: [Int] = { let s = ayNo(.now); return Array((s + Depo.ilkAy)...(s + Depo.sonAy)) }()
 
     var body: some View {
@@ -28,11 +31,11 @@ struct AyEkrani: View {
                 }
             }
             .padding(.horizontal, 8).padding(.bottom, 6)
-            GeometryReader { g in
+            ScrollViewReader { kaydir in
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         ForEach(aylar, id: \.self) { n in
-                            AyGorunum(ay: n, gunler: depo.gunler, nokta: nokta, boy: max(76, min(108, (g.size.height - 60) / 6)), bugun: Date.now.gun, r: r, alan: alan) { yol.append($0) }
+                            AyGorunum(ay: n, gunler: depo.gunler, nokta: nokta, boy: Self.boy, bugun: Date.now.gun, r: r, alan: alan) { yol.append($0) }
                                 .equatable()
                         }
                     }
@@ -42,6 +45,11 @@ struct AyEkrani: View {
                 .scrollPosition(id: $gorunen, anchor: .top)
                 .scrollIndicators(.hidden)
                 .accessibilityIdentifier("aylar")
+                .onAppear {
+                    guard !acildi else { return }
+                    acildi = true
+                    Task { @MainActor in kaydir.scrollTo(ayNo(.now), anchor: .top) }
+                }
             }
         }
         .background(r.zemin)
@@ -172,9 +180,9 @@ struct AyGorunum: View, Equatable {
                     HStack(spacing: 3.5) { ForEach(E.prefix(4)) { Circle().fill(r.cubuk($0.tur)).frame(width: 7, height: 7) } }.padding(.top, 2)
                 } else {
                     ForEach(E.prefix(k)) { o in
-                        Text(o.baslik).font(.system(size: 10, weight: o.tur == .sinav ? .bold : .medium)).lineLimit(1).truncationMode(.tail)
-                            .foregroundStyle(r.kutuYazi(o.tur)).padding(.horizontal, 3).frame(maxWidth: .infinity, alignment: .leading).frame(height: 14)
-                            .background(r.kutu(o.tur), in: .rect(cornerRadius: 4))
+                        Text(o.baslik).font(.system(size: 10, weight: o.tur == .sinav ? .bold : .medium)).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                            .foregroundStyle(r.kutuYazi(o.tur)).padding(.horizontal, 3).frame(minWidth: 0, maxWidth: .infinity, alignment: .leading).frame(height: 14)
+                            .background(r.kutu(o.tur)).clipShape(.rect(cornerRadius: 4))
                     }
                     if E.count > k { Text("+\(E.count - k)").font(.system(size: 10, weight: .medium)).foregroundStyle(r.soluk) }
                 }

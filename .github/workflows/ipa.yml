@@ -1,0 +1,28 @@
+name: iPhone uygulamasını derle
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: ipa, cancel-in-progress: true }
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - name: Derle (imzasız, imzayı Sideloadly atar)
+        run: |
+          set -o pipefail
+          xcodebuild -project Sinavlarim.xcodeproj -scheme Sinavlarim -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=$((GITHUB_RUN_NUMBER + 100)) \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > derleme.log 2>&1 || { grep -E "error:" derleme.log | sort -u; exit 1; }
+      - name: .ipa hazırla
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Sinavlarim.app Payload/
+          test -d Payload/Sinavlarim.app/PlugIns/SinavWidget.appex
+          zip -qry Sinavlarim.ipa Payload && ls -la Sinavlarim.ipa
+      - name: İndirme sayfasına koy
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "v${{ github.run_number }}" Sinavlarim.ipa --target "$GITHUB_SHA" --title "Sınavlarım 2.0 (${{ github.run_number }})" --notes "Bilgisayara indir, Sideloadly ile iPhone'a yükle. Uzantıları (PlugIns) silme seçeneğini açma, widget onun içinde."

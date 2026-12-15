@@ -36,6 +36,7 @@ struct AyarEkrani: View {
                     Button("Deneme bildirimi gönder") {
                         Task { uyari = await Bildirim.dene() ? "5 saniye içinde gelecek. Görmek için uygulamadan çık." : "Bildirimler kapalı. iPhone Ayarlar > Bildirimler > Sınavlarım bölümünden aç." }
                     }
+                    .foregroundStyle(r.vurgu)
                 } header: { Text("Bildirimler") } footer: { Text("Etkinliğe koyduğun \"Uyarı\" ise iPhone'un Takvim uygulamasından gelir.") }
                 .listRowBackground(r.kart)
                 Section {
@@ -59,7 +60,7 @@ struct AyarEkrani: View {
                     .listRowBackground(r.kart)
                 }
                 Section {
-                    Button("Excel'den sınav ekle ya da yedek yükle") { dosya = true }
+                    Button("Excel'den sınav ekle ya da yedek yükle") { dosya = true }.foregroundStyle(r.vurgu)
                 } footer: { Text("Okulun xlsx, xls veya csv dosyası ya da eski Sınavlarım yedeği (json).") }
                 .listRowBackground(r.kart)
             }

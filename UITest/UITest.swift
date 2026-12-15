@@ -62,7 +62,8 @@ final class UITest: XCTestCase {
         XCTAssertNotEqual(b, app.staticTexts["gunBasligi"].label, "gün kaydırma")
         app.navigationBars.buttons.firstMatch.tap(); sleep(1)
         app.buttons["Ara ve listele"].tap(); sleep(1); cek("11-liste"); app.buttons["Bitti"].tap(); sleep(1)
-        app.buttons["Ayarlar"].tap(); sleep(1); cek("12-ayar"); app.swipeUp(); sleep(1); cek("13-ayar2")
+        app.buttons["Ayarlar"].tap(); sleep(1); cek("12-ayar"); app.buttons["Deneme bildirimi gönder"].tap(); _ = app.alerts.firstMatch.waitForExistence(timeout: 5); cek("12b-deneme"); app.alerts.buttons.firstMatch.tap()
+        XCUIDevice.shared.press(.home); sleep(6); cek("14-bildirim")
     }
 
     func testGorunumler() {
@@ -73,6 +74,7 @@ final class UITest: XCTestCase {
             app.terminate()
         }
         ac(["-widget"]); sleep(3); cek("30-widget")
+        XCTAssertTrue(app.staticTexts["excel"].label.contains("MAT101 Matematik (Final) 2026-12-17 19:00-21:00 Amfi 2"), "excel: \(app.staticTexts["excel"].label)")
         app.terminate(); ac(["-widget", "-tema", "koyu"]); sleep(3); cek("31-widget-koyu")
     }
 

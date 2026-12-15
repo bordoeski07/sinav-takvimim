@@ -66,7 +66,7 @@ struct DuzenleEkrani: View {
                 .listRowBackground(r.kart)
                 Section { TextField("Not", text: $t.not, axis: .vertical).lineLimit(3...8) }.listRowBackground(r.kart)
                 if kaynak != nil, !kilitli {
-                    Section { Button("Etkinliği sil", role: .destructive) { soru = .sil }.frame(maxWidth: .infinity) }.listRowBackground(r.kart)
+                    Section { Button("Etkinliği sil", role: .destructive) { soru = .sil }.foregroundStyle(.red).frame(maxWidth: .infinity) }.listRowBackground(r.kart)
                 }
             }
             .disabled(kilitli)

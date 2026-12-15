@@ -186,7 +186,7 @@ struct GunSayfasi: View {
                 .scrollDisabled(surukle != nil)
                 .onAppear {
                     let ilk = Y.first.map { $0.bas / 60 } ?? 8
-                    let h = gun == Date.now.gun ? max(min(Date.now.dakika / 60 - 2, 16), 0) : max(min(ilk, 9) - 1, 0)
+                    let h = gun == Date.now.gun ? max(min(Date.now.dakika / 60 - 2, 16), 0) : max(min(ilk, 15) - 1, 0)
                     kaydir.scrollTo(h, anchor: .top)
                 }
             }

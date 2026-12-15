@@ -53,6 +53,9 @@ struct Kok: View {
                 }
         }
         .overlay(alignment: .bottom) { BildiriKutusu() }
+        #if DEBUG
+        .overlay { if CommandLine.arguments.contains("-widget") { WidgetOnizleme() } }
+        #endif
         .modifier(Boya())
         .environment(\.locale, tr)
         .environment(\.calendar, cal)
@@ -64,9 +67,6 @@ struct Kok: View {
             f.dateFormat = "yyyy-MM-dd"
             if u.host() == "gun", let d = f.date(from: u.lastPathComponent) { yol = [d.gun] }
         }
-        #if DEBUG
-        .overlay { if CommandLine.arguments.contains("-widget") { WidgetOnizleme() } }
-        #endif
     }
 }
 
@@ -116,8 +116,10 @@ struct BildiriKutusu: View {
 struct WidgetOnizleme: View {
     @Environment(Depo.self) private var depo
     @Environment(\.renk) private var r
+    private let excel = (Excel.oku(Data("Ders Kodu,Ders Adı,Tarih,Saat,Derslik\nMAT101,Matematik,17.12.2026,19:00-21:00,Amfi 2\nFIZ102,Fizik,19.12.2026,11:45-14:45,Z50\n".utf8), ad: "final.csv") ?? []).map { "\($0.baslik) \($0.date) \($0.start ?? "")-\($0.end ?? "") \($0.place ?? "")" }.joined(separator: "; ")
     var body: some View {
         VStack {
+            Text(excel).font(.caption).accessibilityIdentifier("excel")
             WidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 338, height: 354).background(r.koyu ? r.zemin : r.kart, in: .rect(cornerRadius: 24))
             WidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 321, height: 338).background(Gorunum.lavanta.acik.kart, in: .rect(cornerRadius: 24)).environment(\.renk, Gorunum.lavanta.acik)
         }
