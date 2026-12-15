@@ -1,0 +1,79 @@
+/* Görünümler. Kurallar yalnızca açık temada geçerlidir (html.y), koyu tema ana uygulamadaki hâliyle kalır. */
+html.y[data-gorunum=bulut],.gk[data-gorunum=bulut]{--bg:#f1f5fa;--card:#fff;--ink:#27323f;--mut:#566374;--line:#e1e8f0;--head:#f1f5fa;--hink:#27323f;--soft:#e4ebf3;--red:#3f6796;--btn:#3f6796;--btni:#fff;--vur:#3f6796}
+html.y[data-gorunum=lavanta],.gk[data-gorunum=lavanta]{--bg:#fdfcff;--card:#fff;--ink:#2e2740;--mut:#655e77;--line:#ece7f6;--head:#e9e2fb;--hink:#3a2f5c;--soft:#f2eefb;--red:#6a55a6;--btn:#6a55a6;--btni:#fff;--vur:#6a55a6}
+html.y[data-gorunum=adacayi],.gk[data-gorunum=adacayi]{--bg:#f4f7f2;--card:#fff;--ink:#26332a;--mut:#56645a;--line:#e0e8dd;--head:#f4f7f2;--hink:#26332a;--soft:#e5ede2;--red:#4c7056;--btn:#4c7056;--btni:#fff;--vur:#4c7056}
+html.y[data-gorunum=seftali],.gk[data-gorunum=seftali]{--bg:#fffaf7;--card:#fff;--ink:#3b2a23;--mut:#74615a;--line:#f4e6de;--head:#ffe6d8;--hink:#55301f;--soft:#fceee6;--red:#a9573a;--btn:#a9573a;--btni:#fff;--vur:#a9573a}
+.gk[data-gorunum=klasik]{--bg:#fff;--card:#fff;--ink:#1d1a26;--mut:#625d70;--line:#e4e1ea;--head:#ffd02e;--hink:#1d1a26;--soft:#f5f3f8;--btn:#1d1a26;--btni:#fff;--vur:#b01029}
+
+/* Ortak yumuşaklık */
+html.y h1{font-weight:600}
+html.y .next b,html.y .dt.today b{color:var(--vur);font-weight:600}
+html.y .next strong{font-weight:600}
+html.y .bar{border-bottom:0}
+html.y .seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #2b35451f}
+html.y .seg{padding:3px}html.y .seg button{min-height:38px;border-radius:10px}
+html.y .pri{font-weight:500}
+html.y .ev:not(.g),html.y .it:not(.g){background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 72%,#1b1b28)}
+html.y .ev{border-radius:7px;font-weight:500}
+html.y .ev b{font-weight:600}
+html.y .it{border-radius:16px}
+html.y .it.g,html.y .ev.g{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mut) 45%,transparent)}
+html.y .ld{border-bottom:0;padding:8px 0}
+html.y .col .ev{border-color:var(--bg);border-width:1.5px;border-radius:10px}
+html.y #add{border-radius:50%;box-shadow:0 6px 20px color-mix(in srgb,var(--btn) 32%,transparent)}
+html.y dialog{border-radius:28px}html.y dialog::backdrop{background:#2b354559}
+html.y .kinds button{border-color:transparent;background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 72%,#1b1b28)}
+html.y .kinds [aria-pressed=true]{background:color-mix(in srgb,var(--c) 90%,#fff);color:#fff}
+html.y input:not([type=checkbox]),html.y select,html.y textarea{border-color:transparent;background:var(--soft);border-radius:14px}
+html.y input[type=checkbox]{accent-color:var(--btn)}
+html.y .drop{background:var(--soft);border-color:color-mix(in srgb,var(--btn) 40%,transparent)}
+html.y #toast{background:var(--ink);color:#fff;border-radius:18px}
+html.y :focus-visible{outline-color:var(--btn)}
+@media(max-width:600px){html.y dialog{border-radius:28px 28px 0 0}}
+
+/* Bulut: içerik beyaz kartların üstünde */
+html.y[data-gorunum=bulut] .next{background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 2px 14px #4a6a9414}
+html.y[data-gorunum=bulut] .month{height:calc(100% - 12px);margin:0 12px 12px;width:auto;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 14px #4a6a9414}
+html.y[data-gorunum=bulut] .day.out{background:#fafcfe}
+html.y[data-gorunum=bulut] .it:not(.g){background:var(--card);color:var(--ink);box-shadow:0 2px 12px #4a6a9414;padding-left:26px;position:relative}
+html.y[data-gorunum=bulut] .it:not(.g)::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:5px;border-radius:3px;background:color-mix(in srgb,var(--c) 65%,#fff)}
+html.y[data-gorunum=bulut] .it:not(.g) span{color:var(--mut)}
+
+/* Lavanta: yuvarlak başlık */
+html.y[data-gorunum=lavanta] header{border-radius:0 0 28px 28px;padding-bottom:16px}
+html.y[data-gorunum=lavanta] .day.out{background:#faf8fe}
+
+/* Adaçayı: ay görünümünde çizgi yok, etkinlikler nokta */
+html.y[data-gorunum=adacayi] .mg{border-top:0;padding:0 8px}
+html.y[data-gorunum=adacayi] .day{border:0;flex-flow:row wrap;justify-content:center;align-content:flex-start;align-items:center;gap:5px 4px;padding-top:6px;border-radius:18px}
+html.y[data-gorunum=adacayi] .day.out{background:none}html.y[data-gorunum=adacayi] .day.out .num{opacity:.75}
+html.y[data-gorunum=adacayi] .num{font-size:16px}
+html.y[data-gorunum=adacayi] .day .num{flex:none;width:34px;height:34px;line-height:34px;border-radius:17px;margin:0 calc(50% - 17px)}
+html.y[data-gorunum=adacayi] .mg .ev{width:8px;height:8px;padding:0;border-radius:50%;font-size:0;background:color-mix(in srgb,var(--c) 75%,#fff)}
+html.y[data-gorunum=adacayi] .mg .ev.g{background:none;box-shadow:inset 0 0 0 1.5px var(--mut)}
+html.y[data-gorunum=adacayi] .more{padding:0}
+
+/* Şeftali: her gün ayrı bir karo */
+html.y[data-gorunum=seftali] .mg{border-top:0;gap:4px;padding:0 8px 8px}
+html.y[data-gorunum=seftali] .day{border:0;border-radius:14px;background:var(--soft)}
+html.y[data-gorunum=seftali] .day.out{background:none}
+html.y[data-gorunum=seftali] .day.today{background:#ffdac7}
+html.y[data-gorunum=seftali] .day .ev:not(.g){background:#fff}
+
+/* Seçim ekranı */
+.gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gb{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:8px;border-radius:20px;background:var(--soft);border:2px solid transparent;text-align:left;font-weight:500;font-size:15px;height:auto}
+.gb[aria-pressed=true]{border-color:var(--btn)}
+.gb small{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--mut)}
+.gb>span{display:block;padding:8px 4px 2px}
+.gk{color-scheme:light;display:block;height:104px;border-radius:13px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:11px;line-height:1}
+.gk i{display:block;font-style:normal}
+.gk .a{background:var(--head);color:var(--hink);padding:9px 10px 8px;font-weight:600;font-size:13px}
+.gk .a u{text-decoration:none;color:var(--vur);float:right}
+.gk .b{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px 7px}
+.gk .b i{height:27px;border-radius:5px;padding:4px;box-shadow:0 0 0 .5px var(--line)}
+.gk .b i::after{content:"";display:block;height:6px;border-radius:3px;margin-top:4px;background:var(--e,transparent)}
+.gk[data-gorunum=lavanta] .a{border-radius:0 0 12px 12px}
+.gk[data-gorunum=bulut] .b{background:#fff;margin:0 7px;border-radius:10px;padding:5px}.gk[data-gorunum=bulut] .b i{box-shadow:none}
+.gk[data-gorunum=adacayi] .b i{box-shadow:none;text-align:center}.gk[data-gorunum=adacayi] .b i::after{width:6px;margin:4px auto 0}
+.gk[data-gorunum=seftali] .b i{background:var(--soft);box-shadow:none}

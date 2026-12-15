@@ -1,0 +1,47 @@
+name: iPhone uygulamasını derle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ipa
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Derle (imzasız, imzayı Sideloadly atar)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tee derleme.log
+      - name: .ipa hazırla
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          test -f Payload/App.app/public/index.html
+          zip -qry Sinavlarim.ipa Payload
+          ls -la Sinavlarim.ipa
+      - name: İndirme sayfasına koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" Sinavlarim.ipa --target "$GITHUB_SHA" --title "Sınavlarım ${{ github.run_number }}" --notes "Bilgisayara indir, Sideloadly ile iPhone'a yükle."
+      - name: Hata olursa derleme kaydı
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: derleme-kaydi
+          path: derleme.log
+          if-no-files-found: ignore

@@ -1,0 +1,14 @@
+{
+  "appId": "com.mehmeteski.sinavtakvimim",
+  "appName": "Sınavlarım",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": [
+        "sound",
+        "banner",
+        "list"
+      ]
+    }
+  }
+}
