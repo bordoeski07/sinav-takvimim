@@ -1,6 +1,8 @@
-node_modules/
+*.xcodeproj
+Uygulama/Info.plist
+Widget/Info.plist
 build/
 Payload/
 *.ipa
-derleme.log
+*.log
 .DS_Store
