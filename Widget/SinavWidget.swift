@@ -45,9 +45,13 @@ struct Saglayici: AppIntentTimelineProvider {
 struct WidgetKabi: View {
     let g: Girdi
     @Environment(\.colorScheme) private var sema
+    @Environment(\.widgetFamily) private var boyut
     var body: some View {
         let r = g.gorunum.renkler(koyu: sema == .dark)
-        WidgetIci(veri: g.veri).environment(\.renk, r).containerBackground(r.koyu ? r.zemin : r.kart, for: .widget)
+        Group {
+            if boyut == .systemSmall { KucukWidgetIci(veri: g.veri).widgetURL(gunBaglantisi(g.veri.gunler.first?.gun ?? g.date)) } else { WidgetIci(veri: g.veri) }
+        }
+        .environment(\.renk, r).containerBackground(r.koyu ? r.zemin : r.kart, for: .widget)
     }
 }
 
@@ -56,7 +60,7 @@ struct SinavWidget: Widget {
         AppIntentConfiguration(kind: "SinavWidget", intent: WidgetAyari.self, provider: Saglayici()) { WidgetKabi(g: $0) }
             .configurationDisplayName("Günüm ve sınavlarım")
             .description("Bugün, yarın ve sıradaki sınava kalan gün.")
-            .supportedFamilies([.systemLarge])
+            .supportedFamilies([.systemSmall, .systemLarge])
     }
 }
 

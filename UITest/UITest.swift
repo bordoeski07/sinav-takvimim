@@ -13,9 +13,9 @@ final class UITest: XCTestCase {
         app.launchArguments = ["-ornek", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + ek
         app.launch()
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for _ in 0..<3 {
+        for _ in 0..<2 {
             let b = sb.alerts.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Full' OR label == 'Allow' OR label CONTAINS[c] 'Tam Eri' OR label == 'İzin Ver'")).firstMatch
-            if b.waitForExistence(timeout: 4) { b.tap() } else { break }
+            if b.waitForExistence(timeout: 10) { b.tap() } else { break }
         }
     }
     func gun(_ n: Int) -> XCUIElement {

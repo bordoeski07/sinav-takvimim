@@ -115,3 +115,63 @@ struct WidgetIci: View {
         }
     }
 }
+
+/// 2x2 widget'ın içi: tarih, sınava kalan gün ve sıradaki iki etkinlik
+struct KucukWidgetIci: View {
+    let veri: WidgetVeri
+    @Environment(\.renk) private var r
+
+    private var siradaki: [(gun: Date, olay: Olay)] {
+        var gorulen = Set<String>()
+        return Array(veri.gunler.flatMap { g in g.olaylar.map { (gun: g.gun, olay: $0) } }.filter { gorulen.insert($0.olay.id).inserted }.prefix(2))
+    }
+    private func zaman(_ g: Date, _ o: Olay) -> String {
+        let n = veri.simdi.gunFarki(g)
+        let gun = n == 0 ? "" : n == 1 ? "Yarın" : g.yaz("d MMM")
+        let saat = o.tumGun || o.basla.gun != g ? (n == 0 ? "Tüm gün" : "") : n == 0 ? o.aralik : o.basla.saat
+        return [gun, saat].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 6) {
+                VStack(alignment: .leading, spacing: -3) {
+                    Text(veri.simdi.yaz("EEE")).font(.system(size: 12, weight: .semibold)).foregroundStyle(r.vurgu)
+                    Text(veri.simdi.yaz("d")).font(.system(size: 31, weight: .semibold)).foregroundStyle(r.yazi)
+                }
+                .fixedSize()
+                Spacer(minLength: 0)
+                if let s = veri.sinav {
+                    VStack(spacing: -1) {
+                        Text(kalan(s.basla, veri.simdi)).font(.system(size: 16, weight: .bold))
+                        Text("sınav").font(.system(size: 10.5, weight: .medium)).opacity(0.8)
+                    }
+                    .lineLimit(1).fixedSize()
+                    .foregroundStyle(r.seritYazi).padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(r.serit, in: .rect(cornerRadius: 13))
+                }
+            }
+            if !veri.izinli {
+                Text("Uygulamayı açıp takvim izni ver").font(.system(size: 13, weight: .medium)).foregroundStyle(r.soluk)
+            } else if siradaki.isEmpty {
+                Text("Önümüzdeki iki hafta boş").font(.system(size: 13, weight: .medium)).foregroundStyle(r.soluk)
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(siradaki, id: \.olay.id) { s in
+                        HStack(spacing: 7) {
+                            Capsule().fill(r.cubuk(s.olay.tur)).frame(width: 3.5, height: 28)
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(s.olay.baslik).font(.system(size: 13, weight: .semibold)).foregroundStyle(r.yazi)
+                                Text(zaman(s.gun, s.olay)).font(.system(size: 11.5, weight: .medium)).monospacedDigit().foregroundStyle(r.soluk)
+                            }
+                            .lineLimit(1)
+                        }
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .fontDesign(.rounded)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}

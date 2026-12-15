@@ -22,6 +22,8 @@ jobs:
         run: |
           set +e
           xcrun simctl boot $D; xcrun simctl bootstatus $D > /dev/null
+          xcrun simctl install $D build/Build/Products/Debug-iphonesimulator/Sinavlarim.app
+          xcrun simctl privacy $D grant calendar com.mehmeteski.sinavtakvimim
           xcodebuild test-without-building -project Sinavlarim.xcodeproj -scheme Sinavlarim -destination "id=$D" -derivedDataPath build -resultBundlePath sonuc.xcresult > test.log 2>&1; S=$?
           grep -aE "error:|Test Case.*(passed|failed)|ORNEK|JS " test.log | head -60
           xcrun xcresulttool export attachments --path sonuc.xcresult --output-path ekranlar

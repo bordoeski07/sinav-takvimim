@@ -1,6 +1,6 @@
 # Sınavlarım (iPhone)
 
-SwiftUI takvim uygulaması ve 4x4 ana ekran widget'ı. Etkinlikler iPhone'un kendi takviminde durur (EventKit), Google hesabı iPhone'da ekliyse Google Takvim'le eşitlenir.
+SwiftUI takvim uygulaması ve ana ekran widget'ı (2x2 ve 4x4). Etkinlikler iPhone'un kendi takviminde durur (EventKit), Google hesabı iPhone'da ekliyse Google Takvim'le eşitlenir.
 
 - `Ortak`: uygulama ve widget'ın ortak kodu
 - `Uygulama`: ekranlar, kayıt, bildirimler, Excel'den sınav alma

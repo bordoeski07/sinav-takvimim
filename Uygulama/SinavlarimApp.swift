@@ -124,7 +124,10 @@ struct WidgetOnizleme: View {
         VStack {
             Text(excel).font(.caption).accessibilityIdentifier("excel")
             WidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 338, height: 354).background(r.koyu ? r.zemin : r.kart, in: .rect(cornerRadius: 24))
-            WidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 321, height: 338).background(Gorunum.lavanta.acik.kart, in: .rect(cornerRadius: 24)).environment(\.renk, Gorunum.lavanta.acik)
+            HStack {
+                KucukWidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 170, height: 170).background(r.koyu ? r.zemin : r.kart, in: .rect(cornerRadius: 24))
+                KucukWidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 148, height: 148).background(Gorunum.lavanta.acik.kart, in: .rect(cornerRadius: 24)).environment(\.renk, Gorunum.lavanta.acik)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.gray)
     }
