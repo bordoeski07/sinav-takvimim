@@ -2,6 +2,20 @@ import BackgroundTasks
 import SwiftUI
 import UserNotifications
 
+/// Bildirim uygulama açıkken de görünür, dokununca o günü açar
+final class BildirimGorevlisi: NSObject, UNUserNotificationCenterDelegate {
+    static let tek = BildirimGorevlisi()
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
+    }
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        if let s = response.notification.request.content.userInfo["gun"] as? String, let u = URL(string: s) {
+            DispatchQueue.main.async { UIApplication.shared.open(u) }
+        }
+        completionHandler()
+    }
+}
+
 /// Sınavlarım'ın kendi gönderdiği bildirimler: sınavdan 1 gün ve 2 saat önce, istenirse her sabah günün özeti.
 /// Etkinliklere konan "Uyarı" ise iPhone'un takvim uyarısıdır.
 enum Bildirim {
@@ -48,6 +62,7 @@ enum Bildirim {
         for x in p {
             let c = UNMutableNotificationContent()
             c.title = x.baslik; c.body = x.metin; c.sound = .default
+            c.userInfo = ["gun": gunBaglantisi(x.gun).absoluteString]
             let t = UNCalendarNotificationTrigger(dateMatching: cal.dateComponents([.year, .month, .day, .hour, .minute], from: x.an), repeats: false)
             try? await m.add(UNNotificationRequest(identifier: x.id, content: c, trigger: t))
         }

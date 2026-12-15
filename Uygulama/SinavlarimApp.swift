@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import WidgetKit
 
 @main
@@ -6,6 +7,8 @@ struct SinavlarimApp: App {
     @State private var depo = Depo()
     @Environment(\.scenePhase) private var faz
     static let gorev = "com.mehmeteski.sinavtakvimim.yenile"
+
+    init() { UNUserNotificationCenter.current().delegate = BildirimGorevlisi.tek }
 
     var body: some Scene {
         WindowGroup {
@@ -124,7 +127,6 @@ struct WidgetOnizleme: View {
             WidgetIci(veri: .kur(depo.hepsi, simdi: .now)).padding(16).frame(width: 321, height: 338).background(Gorunum.lavanta.acik.kart, in: .rect(cornerRadius: 24)).environment(\.renk, Gorunum.lavanta.acik)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.gray)
-        .accessibilityIdentifier("widgetOnizleme")
     }
 }
 #endif

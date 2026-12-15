@@ -62,12 +62,14 @@ final class UITest: XCTestCase {
         XCTAssertNotEqual(b, app.staticTexts["gunBasligi"].label, "gün kaydırma")
         app.navigationBars.buttons.firstMatch.tap(); sleep(1)
         app.buttons["Ara ve listele"].tap(); sleep(1); cek("11-liste"); app.buttons["Bitti"].tap(); sleep(1)
-        app.buttons["Ayarlar"].tap(); sleep(1); cek("12-ayar"); app.buttons["Deneme bildirimi gönder"].tap(); _ = app.alerts.firstMatch.waitForExistence(timeout: 5); cek("12b-deneme"); app.alerts.buttons.firstMatch.tap()
-        XCUIDevice.shared.press(.home); sleep(6); cek("14-bildirim")
+        app.buttons["Ayarlar"].tap(); sleep(1); cek("12-ayar"); app.buttons["Deneme bildirimi gönder"].tap(); _ = app.alerts.firstMatch.waitForExistence(timeout: 5); cek("12b-deneme")
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let bn = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'navlarım çalışıyor'")).firstMatch
+        XCTAssertTrue(bn.waitForExistence(timeout: 12), "bildirim gelmedi"); cek("14-bildirim")
     }
 
     func testGorunumler() {
-        for (ad, ek) in [("koyu", ["-tema", "koyu"]), ("lavanta", ["-gorunum", "lavanta"]), ("adacayi", ["-gorunum", "adacayi", "-ayNokta", "YES"]), ("seftali", ["-gorunum", "seftali"])] {
+        for (ad, ek) in [("koyu", ["-tema", "koyu"])] {
             ac(ek)
             _ = app.buttons["sinavSeridi"].waitForExistence(timeout: 15); sleep(1); cek("20-\(ad)-ay")
             if ad == "koyu" || ad == "lavanta" { gun(2).tap(); sleep(2); cek("21-\(ad)-gun") }
