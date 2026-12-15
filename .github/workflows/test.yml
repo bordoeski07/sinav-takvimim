@@ -2,10 +2,11 @@ name: Simülatörde dene
 on:
   push:
     branches: [yerli]
+permissions: { contents: write }
 concurrency: { group: test, cancel-in-progress: true }
 jobs:
   test:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -19,17 +20,16 @@ jobs:
           grep -E "warning:.*(Uygulama|Ortak|Widget)|(Uygulama|Ortak|Widget)/.*warning:" derleme.log | sort -u | head -20 || true
       - name: Dene
         run: |
-          xcrun simctl boot $D || true; xcrun simctl bootstatus $D
+          set +e
+          xcrun simctl boot $D; xcrun simctl bootstatus $D > /dev/null
           xcodebuild test-without-building -project Sinavlarim.xcodeproj -scheme Sinavlarim -destination "id=$D" -derivedDataPath build -resultBundlePath sonuc.xcresult > test.log 2>&1; S=$?
-          grep -E "error:|Test Case.*(passed|failed)|ORNEK|JS " test.log | head -60
-          xcrun xcresulttool export attachments --path sonuc.xcresult --output-path ekranlar || true
+          grep -aE "error:|Test Case.*(passed|failed)|ORNEK|JS " test.log | head -60
+          xcrun xcresulttool export attachments --path sonuc.xcresult --output-path ekranlar
           exit $S
-      - uses: actions/upload-artifact@v4
+      - name: Ekranları geçici dala koy
         if: always()
-        with:
-          name: ekranlar
-          if-no-files-found: ignore
-          path: |
-            ekranlar
-            test.log
-            derleme.log
+        run: |
+          mkdir -p /tmp/ek && cp -r ekranlar/. test.log /tmp/ek/ || true
+          cd /tmp/ek && for f in *.png; do sips -Z 1300 "$f" > /dev/null; done
+          git init -q -b ekranlar && git add -A && git -c user.name=test -c user.email=test@example.com commit -qm ekranlar
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ekranlar
